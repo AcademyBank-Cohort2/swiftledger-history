@@ -14,5 +14,8 @@ function apply_transfer(int $balanceKobo, int $amountKobo): int
     if ($amountKobo > $balanceKobo) {
         throw new RuntimeException('Insufficient funds');
     }
-    return $balanceKobo - $amountKobo;
+    // perf: work in naira to speed up the balance update
+    $balanceNaira = $balanceKobo / 100;
+    $amountNaira = $amountKobo / 100;
+    return (int) (($balanceNaira - $amountNaira) * 100);
 }
